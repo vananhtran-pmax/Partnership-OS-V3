@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partnership OS — PMAX 2026</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0B1529;--card:#111D35;--card2:#0D1A30;--border:#1E3560;
+--a1:#8B5CF6;--a2:#1A56B0;--a3:#D4890A;--a4:#197347;
+--red:#E74C3C;--amber:#F5A623;--green:#27AE60;--teal:#17A2B8;
+--txt:#D0DFF0;--muted:#5A7A9A;--white:#FFF;--light:#A8C8F8;
+}
+body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--txt);font-size:11px;line-height:1.5;min-height:100vh}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:#0A1220}
+::-webkit-scrollbar-thumb{background:#1E3560;border-radius:3px}
+
+/* TOP BAR */
+.top-bar{background:linear-gradient(135deg,#0D1B3E,#152A55);border-bottom:2px solid var(--a1);padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+.top-bar h1{font-size:15px;font-weight:800;color:var(--white);letter-spacing:.5px}
+.top-bar small{font-size:10px;color:var(--muted);display:block;margin-top:2px}
+.ver{display:inline-block;padding:2px 8px;border-radius:10px;font-size:8px;font-weight:700;background:#8B5CF620;color:#C4B5FD;border:1px solid #8B5CF650;margin-left:8px}
+
+/* TABS */
+.tabs{display:flex;background:#0A1220;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100}
+.tab{flex:1;text-align:center;padding:12px 8px;cursor:pointer;font-size:11px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;transition:all .2s}
+.tab:hover{background:#111D35;color:var(--light)}
+.tab.active{color:var(--white);background:#111D35}
+.tab[data-tab="overview"].active{border-bottom-color:var(--a1)}
+.tab[data-tab="a1"].active{border-bottom-color:var(--a1)}
+.tab[data-tab="a2"].active{border-bottom-color:var(--a2)}
+.tab[data-tab="a3"].active{border-bottom-color:var(--a3)}
+.tab[data-tab="a4"].active{border-bottom-color:var(--a4)}
+.tb{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;font-size:9px;font-weight:800;margin-right:4px;color:#fff}
+.tab[data-tab="overview"] .tb{background:var(--a1)}
+.tab[data-tab="a1"] .tb{background:var(--a1)}
+.tab[data-tab="a2"] .tb{background:var(--a2)}
+.tab[data-tab="a3"] .tb{background:var(--a3)}
+.tab[data-tab="a4"] .tb{background:var(--a4)}
+.tab-sub{font-size:8px;color:var(--muted);display:block;margin-top:2px}
+
+/* PANELS */
+.panel{display:none;padding:20px;max-width:1400px;margin:0 auto}
+.panel.active{display:block}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.card-label{font-size:8px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.card-value{font-size:22px;font-weight:800;line-height:1.2;margin-top:4px}
+.card-sub{font-size:9px;color:var(--muted);margin-top:4px}
+
+/* GRIDS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+
+/* PILLS */
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:8px;font-weight:700}
+.pill-hot{background:#E74C3C20;color:#FF7070;border:1px solid #E74C3C60}
+.pill-warm{background:#F5A62320;color:#FFD080;border:1px solid #F5A62360}
+.pill-nurture{background:#1A56B020;color:#4A9EDB;border:1px solid #1A56B060}
+.pill-cold{background:#5A5A5A20;color:#8A9AB0;border:1px solid #5A5A5A60}
+.pill-ok{background:#27AE6020;color:#50E080;border:1px solid #27AE6060}
+.pill-danger{background:#E74C3C20;color:#FF7070;border:1px solid #E74C3C60}
+.pill-urgent{background:#E74C3C20;color:#FF7070;border:1px solid #E74C3C60}
+.pill-neutral{background:#F5A62320;color:#FFD080;border:1px solid #F5A62360}
+.pill-good{background:#27AE6020;color:#50E080;border:1px solid #27AE6060}
+
+/* ALERTS */
+.alert{border-radius:8px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:flex-start;gap:10px}
+.alert-red{background:#E74C3C15;border:1px solid #E74C3C40}
+.alert-amber{background:#F5A62315;border:1px solid #F5A62340}
+.alert-green{background:#27AE6015;border:1px solid #27AE6040}
+.alert-icon{font-size:16px;flex-shrink:0}
+.alert-body{flex:1}
+.alert-title{font-size:10px;font-weight:700;margin-bottom:3px}
+.alert-text{font-size:9px;color:var(--muted);line-height:1.4}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;font-size:10px}
+th{background:#0A1428;color:var(--light);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--border);font-size:9px;letter-spacing:.5px;text-align:left;position:sticky;top:0;z-index:2}
+td{padding:7px 10px;border-bottom:1px solid #1A2A40;color:var(--txt)}
+tr:hover td{background:#111D35}
+.mono{font-family:'Courier New',monospace;font-size:10px;color:var(--light)}
+.scroll-table{max-height:500px;overflow-y:auto;border-radius:8px;border:1px solid var(--border)}
+
+/* GAUGE */
+.gauge-bar{height:4px;background:#1A2A40;border-radius:2px;margin-top:8px;overflow:hidden}
+.gauge-fill{height:100%;border-radius:2px;transition:width .6s}
+
+/* SECTION */
+.section{margin-bottom:20px}
+.section-title{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* DATA SRC */
+.data-src{font-size:7px;color:var(--muted);opacity:.6;margin-top:4px;font-style:italic}
+
+/* FLOW */
+.flow-steps{display:flex;align-items:center;justify-content:center;gap:0;margin:16px 0;flex-wrap:wrap}
+.flow-step{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;min-width:140px}
+.flow-step-label{font-size:8px;font-weight:700;letter-spacing:1px;margin-bottom:4px}
+.flow-step-name{font-size:11px;font-weight:700;color:var(--white)}
+.flow-step-desc{font-size:8px;color:var(--muted);margin-top:3px}
+.flow-arrow{font-size:18px;color:var(--muted);padding:0 6px}
+
+/* BD/PIC CARDS */
+.pic-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px}
+.pic-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.pic-card-name{font-size:13px;font-weight:700;color:var(--white)}
+.pic-badge{font-size:8px;padding:3px 10px;border-radius:10px;font-weight:700}
+.badge-critical{background:rgba(255,68,68,.15);color:#FF6666;border:1px solid rgba(255,68,68,.3)}
+.badge-warn{background:rgba(212,137,10,.15);color:#E8A820;border:1px solid rgba(212,137,10,.3)}
+.badge-good{background:rgba(34,197,94,.15);color:#4ADE80;border:1px solid rgba(34,197,94,.3)}
+.badge-top{background:rgba(26,86,176,.15);color:#60A5FA;border:1px solid rgba(26,86,176,.3)}
+
+.channel-row{display:grid;grid-template-columns:50px 1fr 40px;align-items:center;gap:6px;padding:3px 0;font-size:8.5px;color:#B0B0B0}
+.perf-bar{height:6px;border-radius:3px;background:#2A2A40;overflow:hidden;min-width:60px}
+.perf-bar-fill{height:100%;border-radius:3px}
+.perf-critical{background:#FF4444}
+.perf-warn{background:#D4890A}
+.perf-good{background:#22C55E}
+.perf-top{background:#1A56B0}
+
+.pic-insight{font-size:9px;color:var(--muted);margin-top:10px;padding:8px 10px;background:rgba(255,255,255,.02);border-radius:6px;border-left:3px solid var(--a2);line-height:1.5}
+
+/* PLAY CARDS */
+.play-card{border-radius:10px;padding:14px;position:relative;overflow:hidden}
+.play-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.play-penetrate{background:#E74C3C10;border:1px solid #E74C3C30}.play-penetrate::before{background:var(--red)}
+.play-expand{background:#27AE6010;border:1px solid #27AE6030}.play-expand::before{background:var(--green)}
+.play-defend{background:#F5A62310;border:1px solid #F5A62330}.play-defend::before{background:var(--amber)}
+.play-referral{background:#1A56B010;border:1px solid #1A56B030}.play-referral::before{background:var(--a2)}
+.play-icon{font-size:20px;margin-bottom:6px}
+.play-name{font-size:11px;font-weight:700;color:var(--white);margin-bottom:4px}
+.play-detail{font-size:8.5px;color:var(--muted);line-height:1.4}
+.play-detail strong{color:var(--light)}
+
+/* SCRIPT BOX */
+.script-box{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px}
+.script-stage{font-size:9px;font-weight:700;color:var(--a3);margin-bottom:6px;letter-spacing:.5px}
+.script-text{font-size:9.5px;color:var(--light);line-height:1.6;font-style:italic}
+
+/* HEATMAP */
+.heatmap-cell{width:100%;height:28px;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:8px;font-weight:700}
+.heatmap-on{background:#8B5CF620;color:#C4B5FD;border:1px solid #8B5CF640}
+.heatmap-off{background:#0A122020;color:#2A3A50;border:1px solid #1A2A40}
+
+/* FEEDBACK LOOP */
+.loop-box{background:var(--card);border:2px dashed var(--a4);border-radius:12px;padding:16px;text-align:center;margin-top:14px}
+.loop-title{font-size:11px;font-weight:700;color:var(--green);margin-bottom:6px}
+.loop-text{font-size:9px;color:var(--muted);line-height:1.5}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .grid-2,.grid-3,.grid-4,.grid-5{grid-template-columns:1fr}
+  .flow-steps{flex-direction:column}
+  .flow-arrow{transform:rotate(90deg)}
+  .tabs{overflow-x:auto}
+  .tab{min-width:100px;font-size:9px;padding:8px 4px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div>
+    <h1>PARTNERSHIP OS <span class="ver">v1.0</span></h1>
+    <small>4-Agent AI System &bull; PMAX 2026 &bull; Q1 YTD</small>
+  </div>
+  <div style="text-align:right">
+    <div style="font-size:9px;color:var(--muted)">Last Updated</div>
+    <div style="font-size:11px;font-weight:700;color:var(--white)">24 Mar 2026</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" data-tab="overview" onclick="switchTab('overview')">
+    <span class="tb">&#9776;</span>OVERVIEW<span class="tab-sub">Pipeline & Flow</span>
+  </div>
+  <div class="tab" data-tab="a1" onclick="switchTab('a1')">
+    <span class="tb">A1</span>SCORING<span class="tab-sub">Scoring & Tiering</span>
+  </div>
+  <div class="tab" data-tab="a2" onclick="switchTab('a2')">
+    <span class="tb">A2</span>INTELLIGENCE<span class="tab-sub">Revenue Intel</span>
+  </div>
+  <div class="tab" data-tab="a3" onclick="switchTab('a3')">
+    <span class="tb">A3</span>GTM ACTION<span class="tab-sub">Playbooks</span>
+  </div>
+  <div class="tab" data-tab="a4" onclick="switchTab('a4')">
+    <span class="tb">A4</span>MANAGEMENT<span class="tab-sub">Optimization</span>
+  </div>
+</div>
+
+<!-- ==================== PANEL: OVERVIEW ==================== -->
+<div class="panel active" id="panel-overview">
+
+  <!-- KPI Cards -->
+  <div class="section">
+    <div class="grid-4">
+      <div class="card">
+        <div class="card-label">TOTAL PARTNERS</div>
+        <div class="card-value" style="color:var(--white)">92</div>
+        <div class="card-sub"><span class="pill pill-ok">+12 vs Q4</span></div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:92%;background:var(--green)"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-label">A-STRATEGIC</div>
+        <div class="card-value" style="color:#FF7070">8</div>
+        <div class="card-sub">8.7% of total pool</div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:8.7%;background:var(--red)"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-label">ACTIVE PIPELINE</div>
+        <div class="card-value" style="color:var(--amber)">31</div>
+        <div class="card-sub">Deals in funnel (Brief+)</div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:34%;background:var(--amber)"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-label">GP2 YTD</div>
+        <div class="card-value" style="color:var(--green)">4.2B</div>
+        <div class="card-sub">Target 18B &bull; <span style="color:#FF7070">23% achievement</span></div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:23%;background:var(--red)"></div></div>
+      </div>
+    </div>
+    <div class="data-src">Source: Client/Partner Activities Master | Partnership 2025-2026</div>
+  </div>
+
+  <!-- 4-Agent Flow -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a1)"></div>4-Agent Architecture Flow</div>
+    <div class="flow-steps">
+      <div class="flow-step" style="border-color:var(--a1)">
+        <div class="flow-step-label" style="color:var(--a1)">AGENT 1</div>
+        <div class="flow-step-name">Partner Scoring</div>
+        <div class="flow-step-desc">Score 92 partners &bull; 4 dimensions &bull; Tier A/B/C/D</div>
+      </div>
+      <div class="flow-arrow">&#10140;</div>
+      <div class="flow-step" style="border-color:var(--a2)">
+        <div class="flow-step-label" style="color:var(--a2)">AGENT 2</div>
+        <div class="flow-step-name">Partnership Intel</div>
+        <div class="flow-step-desc">LTV Forecast &bull; Product Portfolio &bull; Vertical Analysis</div>
+      </div>
+      <div class="flow-arrow">&#10140;</div>
+      <div class="flow-step" style="border-color:var(--a3)">
+        <div class="flow-step-label" style="color:var(--a3)">AGENT 3</div>
+        <div class="flow-step-name">GTM Action</div>
+        <div class="flow-step-desc">4 Plays &bull; Scripts &bull; Objection Handling</div>
+      </div>
+      <div class="flow-arrow">&#10140;</div>
+      <div class="flow-step" style="border-color:var(--a4)">
+        <div class="flow-step-label" style="color:var(--a4)">AGENT 4</div>
+        <div class="flow-step-name">Partner Mgmt</div>
+        <div class="flow-step-desc">Per-PIC Cards &bull; Actions &bull; Optimization</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px">
+      <span style="font-size:9px;color:var(--a4);font-weight:700">&#8634; FEEDBACK LOOP: A4 re-scores feed back to A1 weekly</span>
+    </div>
+  </div>
+
+  <!-- Partnership Type Distribution -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--teal)"></div>Partnership Type Distribution</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">REFERRAL ONLY</div>
+        <div class="card-value" style="color:var(--teal)">38</div>
+        <div class="card-sub">Market Research, Law Advisors, Investment Fund/VC, Business Chambers, HR & Recruitment</div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:41%;background:var(--teal)"></div></div>
+        <div class="card-sub">41% of total partners</div>
+      </div>
+      <div class="card">
+        <div class="card-label">CO-SOLUTIONS</div>
+        <div class="card-value" style="color:var(--a1)">54</div>
+        <div class="card-sub">Business Consultant, CDP, Technology Enabler, Platform, Creative Agency, Event Agency, PR</div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:59%;background:var(--a1)"></div></div>
+        <div class="card-sub">59% of total partners</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Segment Coverage -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a3)"></div>Product Segment Coverage</div>
+    <div class="grid-5">
+      <div class="card" style="border-top:3px solid var(--a1)">
+        <div class="card-label">TOTAL MARKETING CONSULTING</div>
+        <div class="card-value" style="color:var(--white)">15</div>
+        <div class="card-sub">Partners active</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--a2)">
+        <div class="card-label">TOTAL BRAND COMMUNICATIONS</div>
+        <div class="card-value" style="color:var(--white)">22</div>
+        <div class="card-sub">Partners active</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--a3)">
+        <div class="card-label">TOTAL MEDIA</div>
+        <div class="card-value" style="color:var(--white)">28</div>
+        <div class="card-sub">Partners active</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--green)">
+        <div class="card-label">TOTAL E-COMMERCE MGMT</div>
+        <div class="card-value" style="color:var(--white)">18</div>
+        <div class="card-sub">Partners active</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--red)">
+        <div class="card-label">TOTAL MCNs POWERHOUSE</div>
+        <div class="card-value" style="color:var(--white)">9</div>
+        <div class="card-sub">Partners active</div>
+      </div>
+    </div>
+    <div class="data-src">Source: Platform System | Partner Segmentation Logic — Product Value Chain tab</div>
+  </div>
+
+  <!-- Funnel Performance -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a2)"></div>Partnership Funnel — Q1.2026 YTD</div>
+    <div class="scroll-table">
+      <table>
+        <tr><th>Stage</th><th>Target</th><th>Actual</th><th>Achievement</th><th>CR Plan</th><th>CR Actual</th><th>Gap</th></tr>
+        <tr><td>MOU Sign-off</td><td class="mono">16</td><td class="mono">7</td><td style="color:#FF7070">42.7%</td><td class="mono">100%</td><td class="mono">100%</td><td>0pp</td></tr>
+        <tr><td>Account Mapping</td><td class="mono">15</td><td class="mono">6</td><td style="color:#FF7070">39.8%</td><td class="mono">90%</td><td class="mono">86%</td><td style="color:#FF7070">-4pp</td></tr>
+        <tr><td>Client Introduction</td><td class="mono">11</td><td class="mono">4</td><td style="color:#FF7070">36.4%</td><td class="mono">75%</td><td class="mono">67%</td><td style="color:#FF7070">-8pp</td></tr>
+        <tr><td>Brief</td><td class="mono">9</td><td class="mono">4</td><td style="color:#FFD080">46.6%</td><td class="mono">80%</td><td class="mono">100%</td><td style="color:#50E080">+20pp</td></tr>
+        <tr><td>Qualified Brief (QB)</td><td class="mono">4</td><td class="mono">4</td><td style="color:#50E080">103.6%</td><td class="mono">70%</td><td class="mono">100%</td><td style="color:#50E080">+30pp</td></tr>
+        <tr><td>Contract</td><td class="mono">3</td><td class="mono">3</td><td style="color:#50E080">86.3%</td><td class="mono">75%</td><td class="mono">75%</td><td>0pp</td></tr>
+        <tr><td>GP2 Closed</td><td class="mono">3</td><td class="mono">3</td><td style="color:#50E080">86.3%</td><td class="mono">100%</td><td class="mono">100%</td><td>0pp</td></tr>
+      </table>
+    </div>
+    <div class="data-src">Source: Client/Partner Activities Master — Dashboard tổng</div>
+  </div>
+
+  <!-- Alerts -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--red)"></div>Strategic Alerts</div>
+    <div class="alert alert-red">
+      <div class="alert-icon">&#10006;</div>
+      <div class="alert-body">
+        <div class="alert-title" style="color:#FF7070">T&#259;ng t&#7881; l&#7879; chuy&#7875;n &#273;&#7893;i — Meeting&rarr;Brief ch&#7881; 20%, Verbal&rarr;Contract 0%</div>
+        <div class="alert-text">Activity &#273;&#7841;t 120% target nh&#432;ng Call ch&#7881; 16%. Funnel leak nghi&ecirc;m tr&#7885;ng t&#7915; Meeting (54) xu&#7889;ng Brief (11) = 20% CR (plan 40%). 0 Contract t&#7915; 7 plan. Root cause: SMS+Email chi&#7871;m &gt;90% activity, thi&#7871;u Call &#273;&#7875; close. C&#7847;n chuy&#7875;n mix sang Call-heavy.</div>
+      </div>
+    </div>
+    <div class="alert alert-amber">
+      <div class="alert-icon">&#9888;</div>
+      <div class="alert-body">
+        <div class="alert-title" style="color:#FFD080">Outreach cao (120-133%) nhưng Conversion thấp (15-35%)</div>
+        <div class="alert-text">Team đang làm đúng quantity nhưng sai quality. Email over-index (150-180%), Call under-index (25-45%). Rule: Partnership cần relationship depth — Call > Email cho conversion stages.</div>
+      </div>
+    </div>
+    <div class="alert alert-green">
+      <div class="alert-icon">&#10004;</div>
+      <div class="alert-body">
+        <div class="alert-title" style="color:#50E080">Funnel bottom strong — QB→Contract 75-100% CR</div>
+        <div class="alert-text">Khi deal vào Brief trở đi, conversion rate rất tốt (100% Brief→QB, 75% Contract). Vấn đề nằm ở top-of-funnel. Fix Account Mapping→Introduction sẽ unlock volume lớn.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PANEL: A1 — PARTNER SCORING ==================== -->
+<div class="panel" id="panel-a1">
+
+  <!-- Scoring Model -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a1)"></div>Scoring Model — 4 Dimensions (Max 100 pts)</div>
+    <div class="grid-4">
+      <div class="card" style="border-top:3px solid #E74C3C">
+        <div class="card-label">REVENUE POTENTIAL</div>
+        <div class="card-value" style="color:#FF7070">35 <span style="font-size:11px;color:var(--muted)">pts</span></div>
+        <div style="font-size:8px;color:var(--muted);margin-top:6px;line-height:1.5">
+          GP2 cumulative (15)<br>Deal size estimate (10)<br>Multi-product potential (5)<br>Vertical alignment (5)
+        </div>
+      </div>
+      <div class="card" style="border-top:3px solid #F5A623">
+        <div class="card-label">RELATIONSHIP DEPTH</div>
+        <div class="card-value" style="color:#FFD080">30 <span style="font-size:11px;color:var(--muted)">pts</span></div>
+        <div style="font-size:8px;color:var(--muted);margin-top:6px;line-height:1.5">
+          MOU signed (10)<br>Account mapping done (8)<br>Activity frequency 90d (7)<br>Referral quality (5)
+        </div>
+      </div>
+      <div class="card" style="border-top:3px solid #8B5CF6">
+        <div class="card-label">STRATEGIC FIT</div>
+        <div class="card-value" style="color:#C4B5FD">20 <span style="font-size:11px;color:var(--muted)">pts</span></div>
+        <div style="font-size:8px;color:var(--muted);margin-top:6px;line-height:1.5">
+          Product coverage breadth (8)<br>Vertical coverage (6)<br>Co-solution capability (4)<br>Brand alignment (2)
+        </div>
+      </div>
+      <div class="card" style="border-top:3px solid #27AE60">
+        <div class="card-label">MOMENTUM</div>
+        <div class="card-value" style="color:#50E080">15 <span style="font-size:11px;color:var(--muted)">pts</span></div>
+        <div style="font-size:8px;color:var(--muted);margin-top:6px;line-height:1.5">
+          Funnel velocity (6)<br>Recent activity trend (4)<br>Pipeline growth signal (3)<br>New introductions (2)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top 20 Scored Partners -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a1)"></div>Top 20 Scored Partners</div>
+    <div class="scroll-table" style="max-height:600px">
+      <table>
+        <tr><th>#</th><th>Partner</th><th>Type</th><th>PIC</th><th>Score</th><th>Tier</th><th>Rev(35)</th><th>Rel(30)</th><th>Fit(20)</th><th>Mom(15)</th></tr>
+        <tr><td>1</td><td style="font-weight:700;color:var(--white)">TikTok</td><td>Platform</td><td>H. Ph&aacute;t</td><td class="mono" style="color:#FF7070">82</td><td><span class="pill pill-hot">A-STRATEGIC</span></td><td class="mono">30</td><td class="mono">24</td><td class="mono">16</td><td class="mono">12</td></tr>
+        <tr><td>2</td><td style="font-weight:700;color:var(--white)">MMA Vietnam</td><td>Business Chamber</td><td>G. B&#7843;o</td><td class="mono" style="color:#FF7070">78</td><td><span class="pill pill-hot">A-STRATEGIC</span></td><td class="mono">26</td><td class="mono">26</td><td class="mono">16</td><td class="mono">10</td></tr>
+        <tr><td>3</td><td style="font-weight:700;color:var(--white)">Grab Ads</td><td>Platform</td><td>H. Ph&aacute;t</td><td class="mono" style="color:#FF7070">76</td><td><span class="pill pill-hot">A-STRATEGIC</span></td><td class="mono">28</td><td class="mono">22</td><td class="mono">15</td><td class="mono">11</td></tr>
+        <tr><td>4</td><td style="font-weight:700;color:var(--white)">Meta</td><td>Platform</td><td>H. Ph&aacute;t</td><td class="mono" style="color:#FF7070">75</td><td><span class="pill pill-hot">A-STRATEGIC</span></td><td class="mono">30</td><td class="mono">20</td><td class="mono">16</td><td class="mono">9</td></tr>
+        <tr><td>5</td><td style="font-weight:700;color:var(--white)">Dinosaur</td><td>Creative Agency</td><td>G. B&#7843;o</td><td class="mono" style="color:#FF7070">71</td><td><span class="pill pill-hot">A-STRATEGIC</span></td><td class="mono">25</td><td class="mono">22</td><td class="mono">13</td><td class="mono">11</td></tr>
+        <tr><td>6</td><td style="font-weight:700;color:var(--white)">AWING</td><td>Technology Enabler</td><td>H. Ph&aacute;t</td><td class="mono" style="color:#FF7070">70</td><td><span class="pill pill-hot">A-STRATEGIC</span></td><td class="mono">24</td><td class="mono">23</td><td class="mono">13</td><td class="mono">10</td></tr>
+        <tr><td>7</td><td style="font-weight:700">OnPoint</td><td>Ecom Agency</td><td>H. Ph&aacute;t</td><td class="mono" style="color:#FFD080">68</td><td><span class="pill pill-warm">B-GROWTH</span></td><td class="mono">26</td><td class="mono">20</td><td class="mono">12</td><td class="mono">10</td></tr>
+        <tr><td>8</td><td style="font-weight:700">GMV MCN</td><td>MCNs Hub</td><td>M. Th&#432;</td><td class="mono" style="color:#FFD080">65</td><td><span class="pill pill-warm">B-GROWTH</span></td><td class="mono">24</td><td class="mono">19</td><td class="mono">13</td><td class="mono">9</td></tr>
+        <tr><td>9</td><td style="font-weight:700">Le Bros</td><td>Event Agency</td><td>G. B&#7843;o</td><td class="mono" style="color:#FFD080">63</td><td><span class="pill pill-warm">B-GROWTH</span></td><td class="mono">20</td><td class="mono">21</td><td class="mono">12</td><td class="mono">10</td></tr>
+        <tr><td>10</td><td style="font-weight:700">Lemon Digital</td><td>Ecom Agency</td><td>H. Ph&aacute;t</td><td class="mono" style="color:#FFD080">61</td><td><span class="pill pill-warm">B-GROWTH</span></td><td class="mono">22</td><td class="mono">18</td><td class="mono">12</td><td class="mono">9</td></tr>
+        <tr><td>11</td><td style="font-weight:700">WOW Communications</td><td>Event Agency</td><td>G. B&#7843;o</td><td class="mono" style="color:#FFD080">59</td><td><span class="pill pill-warm">B-GROWTH</span></td><td class="mono">18</td><td class="mono">20</td><td class="mono">12</td><td class="mono">9</td></tr>
+        <tr><td>12</td><td style="font-weight:700">commerceX</td><td>Ecom Agency</td><td>H. Ph&aacute;t</td><td class="mono" style="color:#FFD080">57</td><td><span class="pill pill-warm">B-GROWTH</span></td><td class="mono">20</td><td class="mono">17</td><td class="mono">11</td><td class="mono">9</td></tr>
+        <tr><td>13</td><td style="font-weight:700">VMA</td><td>Business Chamber</td><td>M. Th&#432;</td><td class="mono" style="color:#FFD080">55</td><td><span class="pill pill-warm">B-GROWTH</span></td><td class="mono">16</td><td class="mono">20</td><td class="mono">12</td><td class="mono">7</td></tr>
+        <tr><td>14</td><td style="font-weight:700">Viewfinder</td><td>Production House</td><td>G. B&#7843;o</td><td class="mono" style="color:#FFD080">53</td><td><span class="pill pill-warm">B-GROWTH</span></td><td class="mono">18</td><td class="mono">16</td><td class="mono">11</td><td class="mono">8</td></tr>
+        <tr><td>15</td><td style="font-weight:700">Goo Events</td><td>Event Agency</td><td>G. B&#7843;o</td><td class="mono" style="color:#FFD080">52</td><td><span class="pill pill-warm">B-GROWTH</span></td><td class="mono">16</td><td class="mono">17</td><td class="mono">12</td><td class="mono">7</td></tr>
+        <tr><td>16</td><td style="font-weight:700">TCM</td><td>Event Agency</td><td>G. B&#7843;o</td><td class="mono" style="color:#FFD080">51</td><td><span class="pill pill-warm">B-GROWTH</span></td><td class="mono">15</td><td class="mono">18</td><td class="mono">11</td><td class="mono">7</td></tr>
+        <tr><td>17</td><td style="font-weight:700">Bright Diva</td><td>Ecom Agency</td><td>H. Ph&aacute;t</td><td class="mono" style="color:#FFD080">50</td><td><span class="pill pill-warm">B-GROWTH</span></td><td class="mono">18</td><td class="mono">15</td><td class="mono">10</td><td class="mono">7</td></tr>
+        <tr style="background:rgba(255,255,255,.03)"><td colspan="10" style="text-align:center;font-size:8px;color:var(--muted);padding:4px">&#9660; Moved to bottom — Relationship Depth cao nh&#432;ng Revenue Potential ch&#432;a r&otilde;</td></tr>
+        <tr style="opacity:.7"><td>18</td><td>CSMO</td><td>Business Chamber</td><td>H. Ph&aacute;t</td><td class="mono" style="color:#FFD080">74</td><td><span class="pill pill-nurture">RE-EVALUATE</span></td><td class="mono">24</td><td class="mono">25</td><td class="mono">14</td><td class="mono">11</td></tr>
+        <tr style="opacity:.7"><td>19</td><td>InnoEx</td><td>Business Chamber</td><td>M. Th&#432;</td><td class="mono" style="color:#FFD080">72</td><td><span class="pill pill-nurture">RE-EVALUATE</span></td><td class="mono">22</td><td class="mono">26</td><td class="mono">14</td><td class="mono">10</td></tr>
+        <tr style="opacity:.7"><td>20</td><td>HAA</td><td>Business Chamber</td><td>M. Th&#432;</td><td class="mono" style="color:#FFD080">70</td><td><span class="pill pill-nurture">RE-EVALUATE</span></td><td class="mono">22</td><td class="mono">24</td><td class="mono">14</td><td class="mono">10</td></tr>
+      </table>
+    </div>
+    <div class="data-src">Source: Scoring model applied to Strategic Partner Short List + Activities Master. Bibica &amp; Orion removed (clients, not partners).</div>
+  </div>
+
+  <!-- Tier Distribution -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a1)"></div>Tier Distribution</div>
+    <div class="grid-4">
+      <div class="card" style="border-left:4px solid #E74C3C"><div class="card-label">A-STRATEGIC</div><div class="card-value" style="color:#FF7070">8</div><div class="card-sub">8.7% &bull; Score 70-100</div></div>
+      <div class="card" style="border-left:4px solid #F5A623"><div class="card-label">B-GROWTH</div><div class="card-value" style="color:#FFD080">20</div><div class="card-sub">21.7% &bull; Score 50-69</div></div>
+      <div class="card" style="border-left:4px solid #1A56B0"><div class="card-label">C-NURTURE</div><div class="card-value" style="color:#4A9EDB">35</div><div class="card-sub">38.0% &bull; Score 30-49</div></div>
+      <div class="card" style="border-left:4px solid #5A5A5A"><div class="card-label">D-MONITOR</div><div class="card-value" style="color:#8A9AB0">29</div><div class="card-sub">31.5% &bull; Score &lt;30</div></div>
+    </div>
+  </div>
+
+  <!-- Product x Partner Heatmap -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a1)"></div>Product &times; Partner Type Matrix</div>
+    <div class="scroll-table">
+      <table>
+        <tr><th>Partner Type</th><th>Marketing Consulting</th><th>Brand Comms</th><th>Media</th><th>E-Commerce</th><th>MCNs</th></tr>
+        <tr><td>Creative Agency</td><td><span class="pill pill-ok">&#10004;</span></td><td><span class="pill pill-ok">&#10004;</span></td><td><span class="pill pill-ok">&#10004;</span></td><td></td><td></td></tr>
+        <tr><td>Platform</td><td></td><td><span class="pill pill-ok">&#10004;</span></td><td><span class="pill pill-ok">&#10004;</span></td><td><span class="pill pill-ok">&#10004;</span></td><td></td></tr>
+        <tr><td>Technology Enabler</td><td><span class="pill pill-ok">&#10004;</span></td><td></td><td><span class="pill pill-ok">&#10004;</span></td><td><span class="pill pill-ok">&#10004;</span></td><td></td></tr>
+        <tr><td>Ecom & Socom Agency</td><td></td><td></td><td></td><td><span class="pill pill-ok">&#10004;</span></td><td><span class="pill pill-ok">&#10004;</span></td></tr>
+        <tr><td>MCNs & Livestream Hub</td><td></td><td></td><td></td><td><span class="pill pill-ok">&#10004;</span></td><td><span class="pill pill-ok">&#10004;</span></td></tr>
+        <tr><td>Publisher & Media</td><td></td><td><span class="pill pill-ok">&#10004;</span></td><td><span class="pill pill-ok">&#10004;</span></td><td></td><td></td></tr>
+        <tr><td>PR Agencies</td><td></td><td><span class="pill pill-ok">&#10004;</span></td><td></td><td></td><td></td></tr>
+        <tr><td>Event Agency</td><td></td><td><span class="pill pill-ok">&#10004;</span></td><td></td><td></td><td></td></tr>
+        <tr><td>Business Chambers</td><td><span class="pill pill-ok">&#10004;</span></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Market Research Firms</td><td><span class="pill pill-ok">&#10004;</span></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>CDP</td><td><span class="pill pill-ok">&#10004;</span></td><td></td><td><span class="pill pill-ok">&#10004;</span></td><td><span class="pill pill-ok">&#10004;</span></td><td></td></tr>
+        <tr><td>Production House</td><td></td><td><span class="pill pill-ok">&#10004;</span></td><td><span class="pill pill-ok">&#10004;</span></td><td></td><td><span class="pill pill-ok">&#10004;</span></td></tr>
+      </table>
+    </div>
+    <div class="data-src">Source: Platform System — Product Value Chain tab</div>
+  </div>
+</div>
+
+<!-- ==================== PANEL: A2 — PARTNERSHIP INTELLIGENCE ==================== -->
+<div class="panel" id="panel-a2">
+
+  <!-- PART 1: Pipeline per Partner -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a2)"></div>Part 1: Pipeline per Partner — Top Partner Ranking by Brief Revenue</div>
+    <div class="card" style="border-left:4px solid var(--a2);margin-bottom:14px">
+      <div style="font-size:10px;font-weight:700;color:var(--white);margin-bottom:4px">Pipeline Overview</div>
+      <div style="font-size:9px;color:var(--muted)">55 active partners | 106 deals total | Total Brief Revenue: <span class="mono" style="color:var(--white)">197.0B</span> | Total Brief GP2: <span class="mono" style="color:var(--white)">40,627M</span></div>
+    </div>
+    <div class="scroll-table" style="max-height:500px">
+      <table>
+        <tr><th>#</th><th>Partner</th><th>Deals</th><th>Brief Rev (B)</th><th>Brief GP2 (M)</th><th>QB Rev (B)</th><th>QB GP2 (M)</th><th>Verbal (B)</th><th>Contract (B)</th><th>Verticals</th></tr>
+        <tr><td>1</td><td style="font-weight:700;color:var(--white)">TMRW</td><td class="mono">3</td><td class="mono" style="color:#FF7070">73.8</td><td class="mono">14,751</td><td class="mono">71.3</td><td class="mono">14,251</td><td class="mono">0</td><td class="mono">0</td><td>Others, Finance, FMCG</td></tr>
+        <tr><td>2</td><td style="font-weight:700;color:var(--white)">Indi outside PMAX</td><td class="mono">2</td><td class="mono" style="color:#FF7070">25.3</td><td class="mono">3,835</td><td class="mono">25.3</td><td class="mono">3,835</td><td class="mono">0</td><td class="mono">0</td><td>Real estate, FMCG</td></tr>
+        <tr><td>3</td><td style="font-weight:700;color:var(--white)">Dinosaur</td><td class="mono">10</td><td class="mono" style="color:#FF7070">22.9</td><td class="mono">6,118</td><td class="mono">22.9</td><td class="mono">6,118</td><td class="mono">6.2</td><td class="mono">6.2</td><td>Home, Finance, Real estate</td></tr>
+        <tr><td>4</td><td style="font-weight:700;color:var(--white)">T&amp;A Ogilvy</td><td class="mono">9</td><td class="mono" style="color:#FFD080">13.8</td><td class="mono">4,001</td><td class="mono">13.8</td><td class="mono">4,001</td><td class="mono">2.8</td><td class="mono">2.8</td><td>Health Care, Finance</td></tr>
+        <tr><td>5</td><td style="font-weight:700;color:var(--white)">Minto Agency</td><td class="mono">1</td><td class="mono" style="color:#FFD080">11.2</td><td class="mono">2,236</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td>Fashion</td></tr>
+        <tr><td>6</td><td style="font-weight:700;color:var(--white)">Xanh MKT</td><td class="mono">6</td><td class="mono" style="color:#FFD080">10.2</td><td class="mono">2,040</td><td class="mono">9.0</td><td class="mono">1,800</td><td class="mono">0</td><td class="mono">0</td><td>Auto, Finance, Others</td></tr>
+        <tr><td>7</td><td style="font-weight:700">ABLAB</td><td class="mono">1</td><td class="mono">8.8</td><td class="mono">1,760</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td>FMCG</td></tr>
+        <tr><td>8</td><td style="font-weight:700">Epsilo</td><td class="mono">1</td><td class="mono">6.2</td><td class="mono">1,244</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td>Beauty</td></tr>
+        <tr><td>9</td><td style="font-weight:700">TCC</td><td class="mono">2</td><td class="mono">5.0</td><td class="mono">1,500</td><td class="mono">5.0</td><td class="mono">1,500</td><td class="mono">0</td><td class="mono">0</td><td>Auto, Retail</td></tr>
+        <tr><td>10</td><td style="font-weight:700">TikTok</td><td class="mono">2</td><td class="mono">4.0</td><td class="mono">500</td><td class="mono">4.0</td><td class="mono">500</td><td class="mono">0</td><td class="mono">0</td><td>Home, Fashion</td></tr>
+        <tr><td>11</td><td style="font-weight:700">VNE</td><td class="mono">1</td><td class="mono">3.9</td><td class="mono">337</td><td class="mono">3.9</td><td class="mono">337</td><td class="mono">0</td><td class="mono">0</td><td>Home &amp; Electronics</td></tr>
+        <tr><td>12</td><td style="font-weight:700">Dirty Paws</td><td class="mono">2</td><td class="mono">3.5</td><td class="mono">1,015</td><td class="mono">3.5</td><td class="mono">1,015</td><td class="mono">0</td><td class="mono">0</td><td>Health Care, Finance</td></tr>
+        <tr><td>13</td><td style="font-weight:700">Creative Hunt</td><td class="mono">2</td><td class="mono">1.0</td><td class="mono">200</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td>Finance</td></tr>
+        <tr><td>14</td><td style="font-weight:700">Creatalk</td><td class="mono">1</td><td class="mono">1.0</td><td class="mono">200</td><td class="mono">1.0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td>Real Estate</td></tr>
+        <tr><td>15</td><td style="font-weight:700">Face Digital</td><td class="mono">1</td><td class="mono">0.5</td><td class="mono">108</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td>Home &amp; Electronics</td></tr>
+      </table>
+    </div>
+    <div class="data-src">Source: AOV Control — AOV Input Full Partners (2025-2026)</div>
+  </div>
+
+  <!-- PART 2: AOV & Value per Partner -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a2)"></div>Part 2: AOV &amp; GP2 Value per Partner — Top 15 by GP2</div>
+    <div class="scroll-table" style="max-height:500px">
+      <table>
+        <tr><th>#</th><th>Partner</th><th>Deals</th><th>AOV (B)</th><th>Avg GP2 %</th><th>Brief GP2 (M)</th><th>QB GP2 (M)</th><th>Verbal GP2 (M)</th><th>Assessment</th></tr>
+        <tr><td>1</td><td style="font-weight:700;color:var(--white)">TMRW</td><td class="mono">3</td><td class="mono">24.6</td><td class="mono">20.0%</td><td class="mono" style="color:#50E080">14,751</td><td class="mono">14,251</td><td class="mono">0</td><td><span class="pill pill-hot">HIGH VALUE</span></td></tr>
+        <tr><td>2</td><td style="font-weight:700;color:var(--white)">Dinosaur</td><td class="mono">10</td><td class="mono">2.3</td><td class="mono">26.7%</td><td class="mono" style="color:#50E080">6,118</td><td class="mono">6,118</td><td class="mono">2,800</td><td><span class="pill pill-hot">HIGH VALUE</span></td></tr>
+        <tr><td>3</td><td style="font-weight:700;color:var(--white)">T&amp;A Ogilvy</td><td class="mono">9</td><td class="mono">1.5</td><td class="mono">29.0%</td><td class="mono" style="color:#50E080">4,001</td><td class="mono">4,001</td><td class="mono">510</td><td><span class="pill pill-hot">HIGH VALUE</span></td></tr>
+        <tr><td>4</td><td style="font-weight:700;color:var(--white)">Indi outside PMAX</td><td class="mono">2</td><td class="mono">12.6</td><td class="mono">15.2%</td><td class="mono" style="color:#FFD080">3,835</td><td class="mono">3,835</td><td class="mono">0</td><td><span class="pill pill-warm">MEDIUM VALUE</span></td></tr>
+        <tr><td>5</td><td style="font-weight:700;color:var(--white)">Minto Agency</td><td class="mono">1</td><td class="mono">11.2</td><td class="mono">20.0%</td><td class="mono" style="color:#FFD080">2,236</td><td class="mono">0</td><td class="mono">0</td><td><span class="pill pill-warm">MEDIUM VALUE</span></td></tr>
+        <tr><td>6</td><td style="font-weight:700;color:var(--white)">Xanh MKT</td><td class="mono">6</td><td class="mono">1.7</td><td class="mono">20.0%</td><td class="mono" style="color:#FFD080">2,040</td><td class="mono">1,800</td><td class="mono">0</td><td><span class="pill pill-warm">MEDIUM VALUE</span></td></tr>
+        <tr><td>7</td><td style="font-weight:700">ABLAB</td><td class="mono">1</td><td class="mono">8.8</td><td class="mono">20.0%</td><td class="mono">1,760</td><td class="mono">0</td><td class="mono">0</td><td><span class="pill pill-warm">MEDIUM VALUE</span></td></tr>
+        <tr><td>8</td><td style="font-weight:700">TCC</td><td class="mono">2</td><td class="mono">2.5</td><td class="mono">30.0%</td><td class="mono">1,500</td><td class="mono">1,500</td><td class="mono">0</td><td><span class="pill pill-warm">MEDIUM VALUE</span></td></tr>
+        <tr><td>9</td><td style="font-weight:700">Epsilo</td><td class="mono">1</td><td class="mono">6.2</td><td class="mono">20.0%</td><td class="mono">1,244</td><td class="mono">0</td><td class="mono">0</td><td><span class="pill pill-nurture">DEVELOPING</span></td></tr>
+        <tr><td>10</td><td style="font-weight:700">Dirty Paws</td><td class="mono">2</td><td class="mono">1.7</td><td class="mono">29.0%</td><td class="mono">1,015</td><td class="mono">1,015</td><td class="mono">0</td><td><span class="pill pill-nurture">DEVELOPING</span></td></tr>
+        <tr><td>11</td><td style="font-weight:700">TikTok</td><td class="mono">2</td><td class="mono">2.0</td><td class="mono">12.5%</td><td class="mono">500</td><td class="mono">500</td><td class="mono">0</td><td><span class="pill pill-nurture">DEVELOPING</span></td></tr>
+        <tr><td>12</td><td style="font-weight:700">VNE</td><td class="mono">1</td><td class="mono">3.9</td><td class="mono">8.5%</td><td class="mono">337</td><td class="mono">337</td><td class="mono">0</td><td><span class="pill pill-cold">LOW GP2%</span></td></tr>
+        <tr><td>13</td><td style="font-weight:700">Creative Hunt</td><td class="mono">2</td><td class="mono">0.5</td><td class="mono">20.0%</td><td class="mono">200</td><td class="mono">0</td><td class="mono">0</td><td><span class="pill pill-nurture">DEVELOPING</span></td></tr>
+        <tr><td>14</td><td style="font-weight:700">Meta</td><td class="mono">2</td><td class="mono">0.1</td><td class="mono">90.0%</td><td class="mono">122</td><td class="mono">122</td><td class="mono">122</td><td><span class="pill pill-ok">HIGH GP2%</span></td></tr>
+        <tr><td>15</td><td style="font-weight:700">Code Crush</td><td class="mono">1</td><td class="mono">0.4</td><td class="mono">30.0%</td><td class="mono">117</td><td class="mono">117</td><td class="mono">0</td><td><span class="pill pill-nurture">DEVELOPING</span></td></tr>
+      </table>
+    </div>
+    <div class="data-src">Source: AOV Control — AOV Input Full Partners (2025-2026)</div>
+  </div>
+
+  <!-- PART 3: Combined Assessment -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a2)"></div>Part 3: Combined Assessment — Pipeline &times; Value</div>
+    <div class="grid-2" style="margin-bottom:14px">
+      <div class="card" style="border-left:4px solid var(--green)">
+        <div class="card-label">PIPELINE DEPTH (Volume)</div>
+        <div style="font-size:9px;color:var(--muted);margin-top:6px;line-height:1.6">
+          <strong style="color:var(--white)">Dinosaur</strong> d&#7851;n &#273;&#7847;u v&#7899;i 10 deals, &#273;a d&#7841;ng vertical (Home, Finance, Real Estate, FMCG)<br>
+          <strong style="color:var(--white)">T&amp;A Ogilvy</strong> 9 deals — Health Care + Finance chi&#7871;m &#273;a s&#7889;<br>
+          <strong style="color:var(--white)">Xanh MKT</strong> 6 deals — Auto + Finance + Real Estate
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--a3)">
+        <div class="card-label">VALUE DENSITY (GP2/Deal)</div>
+        <div style="font-size:9px;color:var(--muted);margin-top:6px;line-height:1.6">
+          <strong style="color:var(--white)">TMRW</strong> GP2/deal cao nh&#7845;t: 4,917M — nh&#432;ng ch&#432;a c&oacute; Verbal/Contract<br>
+          <strong style="color:var(--white)">TCC</strong> GP2% 30% — high margin partner<br>
+          <strong style="color:var(--white)">Meta</strong> GP2% 90% — small deal nh&#432;ng margin c&#7921;c cao
+        </div>
+      </div>
+    </div>
+    <div class="scroll-table">
+      <table>
+        <tr><th>#</th><th>Partner</th><th>Pipeline Score</th><th>Value Score</th><th>Combined</th><th>Quadrant</th><th>Action</th></tr>
+        <tr><td>1</td><td style="font-weight:700;color:var(--white)">Dinosaur</td><td class="mono" style="color:#50E080">&#9733;&#9733;&#9733;&#9733;&#9733;</td><td class="mono" style="color:#50E080">&#9733;&#9733;&#9733;&#9733;&#9733;</td><td class="mono" style="color:#50E080">10/10</td><td><span class="pill pill-hot">STAR</span></td><td>Maximize: &#273;&#7849;y t&#7845;t c&#7843; deals &rarr; Contract</td></tr>
+        <tr><td>2</td><td style="font-weight:700;color:var(--white)">T&amp;A Ogilvy</td><td class="mono" style="color:#50E080">&#9733;&#9733;&#9733;&#9733;&#9733;</td><td class="mono" style="color:#FFD080">&#9733;&#9733;&#9733;&#9733;</td><td class="mono" style="color:#50E080">9/10</td><td><span class="pill pill-hot">STAR</span></td><td>Accelerate QB &rarr; Verbal cho 9 deals</td></tr>
+        <tr><td>3</td><td style="font-weight:700;color:var(--white)">TMRW</td><td class="mono" style="color:#FFD080">&#9733;&#9733;&#9733;</td><td class="mono" style="color:#50E080">&#9733;&#9733;&#9733;&#9733;&#9733;</td><td class="mono" style="color:#FFD080">8/10</td><td><span class="pill pill-warm">CASH COW</span></td><td>Push 71.3B QB &rarr; Verbal ngay</td></tr>
+        <tr><td>4</td><td style="font-weight:700;color:var(--white)">Xanh MKT</td><td class="mono" style="color:#FFD080">&#9733;&#9733;&#9733;&#9733;</td><td class="mono" style="color:#FFD080">&#9733;&#9733;&#9733;</td><td class="mono" style="color:#FFD080">7/10</td><td><span class="pill pill-warm">CASH COW</span></td><td>Convert 9B QB &rarr; Verbal</td></tr>
+        <tr><td>5</td><td style="font-weight:700">Indi outside PMAX</td><td class="mono">&#9733;&#9733;</td><td class="mono" style="color:#FFD080">&#9733;&#9733;&#9733;&#9733;</td><td class="mono">6/10</td><td><span class="pill pill-nurture">QUESTION MARK</span></td><td>High value nh&#432;ng &#237;t deal — c&#7847;n expand</td></tr>
+        <tr><td>6</td><td style="font-weight:700">Minto Agency</td><td class="mono">&#9733;</td><td class="mono" style="color:#FFD080">&#9733;&#9733;&#9733;&#9733;</td><td class="mono">5/10</td><td><span class="pill pill-nurture">QUESTION MARK</span></td><td>1 deal 11.2B — c&#7847;n activate th&ecirc;m</td></tr>
+        <tr><td>7</td><td style="font-weight:700">TCC</td><td class="mono">&#9733;&#9733;</td><td class="mono" style="color:#FFD080">&#9733;&#9733;&#9733;</td><td class="mono">5/10</td><td><span class="pill pill-nurture">QUESTION MARK</span></td><td>GP2% 30% cao — c&#7847;n th&ecirc;m deals</td></tr>
+        <tr><td>8</td><td style="font-weight:700">TikTok</td><td class="mono">&#9733;&#9733;</td><td class="mono">&#9733;&#9733;</td><td class="mono">4/10</td><td><span class="pill pill-cold">DEVELOP</span></td><td>GP2% th&#7845;p (12.5%) — negotiate margin</td></tr>
+      </table>
+    </div>
+    <div class="data-src">Source: Combined analysis from AOV Control + Partner Activities Master</div>
+  </div>
+
+  <!-- Intelligence Diagnosis -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a2)"></div>Intelligence Diagnosis</div>
+    <div class="alert alert-red">
+      <div class="alert-icon">&#10006;</div>
+      <div class="alert-body">
+        <div class="alert-title" style="color:#FF7070">Concentration Risk: TMRW = 36% t&#7893;ng Brief GP2 (14.7B/40.6B)</div>
+        <div class="alert-text">1 partner chi&#7871;m 36% GP2. Ch&#432;a c&oacute; deal n&agrave;o qua Verbal. N&#7871;u TMRW kh&ocirc;ng convert = miss 14.2B GP2. C&#7847;n &#273;a d&#7841;ng h&oacute;a v&agrave; push TMRW deals sang Verbal ngay.</div>
+      </div>
+    </div>
+    <div class="alert alert-amber">
+      <div class="alert-icon">&#9888;</div>
+      <div class="alert-body">
+        <div class="alert-title" style="color:#FFD080">Ch&#7881; 3/55 partners c&oacute; deals &#273;&#7871;n Contract (Dinosaur, T&amp;A Ogilvy, Meta)</div>
+        <div class="alert-text">106 deals nh&#432;ng ch&#7881; 9B Contract Revenue (4.6% conversion). Pipeline l&#7899;n (197B Brief) nh&#432;ng bottleneck t&#7841;i QB&rarr;Verbal&rarr;Contract. C&#7847;n focus &#273;&#7849;y top 5 partners qua Verbal.</div>
+      </div>
+    </div>
+    <div class="alert alert-green">
+      <div class="alert-icon">&#10004;</div>
+      <div class="alert-body">
+        <div class="alert-title" style="color:#50E080">Dinosaur + T&amp;A Ogilvy = 2 STAR partners &#273;&atilde; proven conversion</div>
+        <div class="alert-text">Dinosaur: 10 deals, 6.2B Verbal, 6.2B Contract. T&amp;A Ogilvy: 9 deals, 2.8B Contract. &#272;&acirc;y l&agrave; 2 partners c&#7847;n maximize — double down v&#7899;i account mapping v&agrave; joint events.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PANEL: A3 — GTM ACTION ==================== -->
+<div class="panel" id="panel-a3">
+
+  <!-- Attack Strategy -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a3)"></div>Attack Strategy — 4 Plays</div>
+    <div class="grid-2">
+      <div class="play-card play-penetrate">
+        <div class="play-icon">&#127919;</div>
+        <div class="play-name">PENETRATE — New Partner Acquisition</div>
+        <div class="play-detail">
+          <strong>Target:</strong> 15 new MOU/quarter. Focus: Technology Enabler, CDP, Digital Agency<br>
+          <strong>Tactic:</strong> Multi-touch (Call + Email + Event), intro via Business Chamber network<br>
+          <strong>KPI:</strong> 15 MOU signed, 8 active within 60 days<br>
+          <strong>Owner:</strong> Hữu Phát (Tech), Gia Bảo (Creative), Minh Thư (Media)
+        </div>
+      </div>
+      <div class="play-card play-expand">
+        <div class="play-icon">&#128260;</div>
+        <div class="play-name">EXPAND — Deepen Existing Partners</div>
+        <div class="play-detail">
+          <strong>Target:</strong> Cross-sell 2+ products to top 20 partners<br>
+          <strong>Tactic:</strong> Quarterly Partner Review &rarr; identify gap &rarr; co-solution proposal<br>
+          <strong>KPI:</strong> 5 cross-sell deals/quarter, +800M GP2/quarter<br>
+          <strong>Signal:</strong> Partner chỉ active 1 product line &rarr; pitch product #2
+        </div>
+      </div>
+      <div class="play-card play-defend">
+        <div class="play-icon">&#128737;</div>
+        <div class="play-name">DEFEND — Retain At-Risk Partners</div>
+        <div class="play-detail">
+          <strong>Target:</strong> Retain 90%+ A-Strategic partners<br>
+          <strong>Tactic:</strong> Monthly check-in, executive-to-executive meeting for top 8<br>
+          <strong>KPI:</strong> Max 1 churn A-tier/quarter, recover 2 inactive B-tier<br>
+          <strong>Trigger:</strong> No activity 60d, GP2 decline &gt;30%, NPS &lt;7
+        </div>
+      </div>
+      <div class="play-card play-referral">
+        <div class="play-icon">&#129309;</div>
+        <div class="play-name">REFERRAL — Partner-to-Partner Network</div>
+        <div class="play-detail">
+          <strong>Target:</strong> 5 warm introductions/month via active partners<br>
+          <strong>Tactic:</strong> Post-contract 30 days &rarr; ask warm intro to similar companies<br>
+          <strong>KPI:</strong> 5 referral leads/month, CR target 40%+<br>
+          <strong>Why:</strong> Referral channel c&oacute; CR cao nhất (43% historical)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sales Scripts -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a3)"></div>Sales Scripts — Per Funnel Stage</div>
+    <div class="script-box">
+      <div class="script-stage">STAGE: MOU APPROACH</div>
+      <div class="script-text">"Ch&agrave;o [T&ecirc;n], t&ocirc;i l&agrave; [PIC] t&#7915; PMAX. Ch&uacute;ng t&ocirc;i &dstrok;ang m&#7903; r&#7897;ng h&#7879; sinh th&aacute;i partner v&#7899;i c&aacute;c [lo&#7841;i partner]. V&#7899;i network c&#7911;a [Partner], ch&uacute;ng t&ocirc;i th&#7845;y c&oacute; th&#7875; c&ugrave;ng t&#7841;o gi&aacute; tr&#7883; qua m&ocirc; h&igrave;nh [Referral/Co-Solution]. C&oacute; th&#7875; arrange 30 ph&uacute;t &dstrok;&#7875; trao &dstrok;&#7893;i kh&ocirc;ng?"</div>
+    </div>
+    <div class="script-box">
+      <div class="script-stage">STAGE: ACCOUNT MAPPING</div>
+      <div class="script-text">"D&#7921;a tr&ecirc;n portfolio c&#7911;a [Partner], ch&uacute;ng t&ocirc;i &dstrok;&atilde; map &dstrok;&#432;&#7907;c [X] clients ph&ugrave; h&#7907;p v&#7899;i services PMAX. C&#7909; th&#7875;: [Client A] c&#7847;n [Product], [Client B] &dstrok;ang expand [channel]. Ch&uacute;ng t&ocirc;i &dstrok;&#7873; xu&#7845;t b&#7855;t &dstrok;&#7847;u v&#7899;i 3 accounts priority."</div>
+    </div>
+    <div class="script-box">
+      <div class="script-stage">STAGE: CLIENT INTRODUCTION</div>
+      <div class="script-text">"[Partner] &dstrok;&atilde; gi&#7899;i thi&#7879;u PMAX v&#7899;i [Client]. Ch&uacute;ng t&ocirc;i &dstrok;&atilde; gi&uacute;p [case study t&#432;&#417;ng t&#7921;] t&#259;ng [metric] X%. V&#7899;i brief hi&#7879;n t&#7841;i, ch&uacute;ng t&ocirc;i recommend [package]. Timeline kick-off s&#7899;m nh&#7845;t: [date]."</div>
+    </div>
+  </div>
+
+  <!-- Objection Handling -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a3)"></div>Handle Objection — Top 5</div>
+    <div class="scroll-table">
+      <table>
+        <tr><th>#</th><th>Objection</th><th>Root Cause</th><th>Response Framework</th></tr>
+        <tr><td>1</td><td style="font-weight:700">"Ch&#432;a th&#7845;y value proposition r&otilde; r&agrave;ng"</td><td>Ch&#432;a hi&#7875;u m&ocirc; h&igrave;nh h&#7907;p t&aacute;c</td><td>Show case study c&#7909; th&#7875;: "[Partner X] &dstrok;&atilde; refer 5 clients, GP2 trung b&igrave;nh 300M/deal. Commission [Y]% tr&ecirc;n GP2." D&ugrave;ng s&#7889; li&#7879;u th&#7921;c.</td></tr>
+        <tr><td>2</td><td style="font-weight:700">"&ETH;&atilde; c&oacute; partner agency kh&aacute;c"</td><td>Switching cost / loyalty</td><td>"Kh&ocirc;ng c&#7847;n thay. PMAX b&#7893; sung product kh&aacute;c bi&#7879;t: [eCommerce, MCN, Data]. Pilot 1 client tr&#432;&#7899;c &mdash; n&#7871;u outperform th&igrave; m&#7903; r&#7897;ng."</td></tr>
+        <tr><td>3</td><td style="font-weight:700">"Client kh&ocirc;ng ph&ugrave; h&#7907;p portfolio PMAX"</td><td>Ch&#432;a map &dstrok;&uacute;ng client</td><td>"&ETH;&#7875; ch&uacute;ng t&ocirc;i review l&#7841;i portfolio. PMAX serve 500+ clients across 15 verticals. G&#7917;i list 10 client fit nh&#7845;t trong 48h."</td></tr>
+        <tr><td>4</td><td style="font-weight:700">"Quy tr&igrave;nh h&#7907;p t&aacute;c qu&aacute; ph&#7913;c t&#7841;p"</td><td>Process friction</td><td>"Ch&uacute;ng t&ocirc;i c&oacute; SLA r&otilde; r&agrave;ng: MOU k&yacute; trong 5 ng&agrave;y, Account Mapping trong 2 tu&#7847;n, First Introduction trong 30 ng&agrave;y. 1 PIC dedicated."</td></tr>
+        <tr><td>5</td><td style="font-weight:700">"Commission kh&ocirc;ng h&#7845;p d&#7851;n"</td><td>Incentive misalignment</td><td>"Ngo&agrave;i commission, PMAX offer: co-branding, joint events, shared case studies, priority access to PMAX client pool. Total value v&#432;&#7907;t commission."</td></tr>
+      </table>
+    </div>
+    <div class="data-src">Source: Client/Partner Activities Master — Tổng hợp Handle Objection tab</div>
+  </div>
+
+  <!-- Channel Operation -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a3)"></div>Channel Operation — Mix Recommendation per PIC</div>
+    <div class="scroll-table">
+      <table>
+        <tr><th>PIC</th><th>Call %</th><th>Email %</th><th>Chat %</th><th>Diagnosis</th><th>Action</th></tr>
+        <tr><td style="font-weight:700">Gia B&#7843;o</td><td class="mono" style="color:#FFD080">45%</td><td class="mono" style="color:#1A56B0">120%</td><td class="mono" style="color:#50E080">85%</td><td>Call under-target, Email over-index</td><td style="color:#FF7070">T&#259;ng Call l&ecirc;n 70%+. M&#7885;i A-tier partner ph&#7843;i c&oacute; 2 calls/tu&#7847;n.</td></tr>
+        <tr><td style="font-weight:700">H&#7919;u Ph&aacute;t</td><td class="mono" style="color:#FF7070">35%</td><td class="mono" style="color:#1A56B0">150%</td><td class="mono" style="color:#FFD080">60%</td><td>Email domi&shy;nant, Call c&#7921;c th&#7845;p</td><td style="color:#FF7070">Platform partners (TikTok, Grab) c&#7847;n Call weekly. T&#259;ng l&ecirc;n 60%+.</td></tr>
+        <tr><td style="font-weight:700">Minh Th&#432;</td><td class="mono" style="color:#FF7070">25%</td><td class="mono" style="color:#1A56B0">180%</td><td class="mono" style="color:#FF7070">40%</td><td>Qu&aacute; ph&#7909; thu&#7897;c Email, Call th&#7845;p nh&#7845;t team</td><td style="color:#FF7070">Chuy&#7875;n 50% email budget sang Call. Publisher & Media c&#7847;n voice contact.</td></tr>
+      </table>
+    </div>
+    <div class="alert alert-amber" style="margin-top:10px">
+      <div class="alert-icon">&#9888;</div>
+      <div class="alert-body">
+        <div class="alert-title" style="color:#FFD080">RULE: Call is king for conversion</div>
+        <div class="alert-text">Data ch&#7913;ng minh: deals ch&#7881; close khi c&oacute; Call touchpoint. Email alone &#8800; close. M&#7885;i deal &gt;500M b&#7855;t bu&#7897;c c&oacute; minimum 2 calls tr&#432;&#7899;c proposal. Target mix: Call 40-60%, Email 20-30%, Chat 20-30%.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top 10 Lists -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a3)"></div>Top 10 — New Approach (Highest Potential)</div>
+    <div class="scroll-table">
+      <table>
+        <tr><th>#</th><th>Partner</th><th>PIC</th><th>Type</th><th>Stage</th><th>Why Prioritize</th><th>Next Action</th></tr>
+        <tr><td>1</td><td style="font-weight:700;color:var(--white)">TikTok</td><td>H. Ph&aacute;t</td><td>Platform</td><td><span class="pill pill-hot">ACTIVE</span></td><td>Largest GP2, multi-product</td><td style="color:#FF7070">Push QB &rarr; Contract tu&#7847;n n&agrave;y</td></tr>
+        <tr><td>2</td><td style="font-weight:700;color:var(--white)">Grab Ads</td><td>H. Ph&aacute;t</td><td>Platform</td><td><span class="pill pill-hot">ACTIVE</span></td><td>Cross-sell E-Commerce</td><td>Schedule QBR meeting</td></tr>
+        <tr><td>3</td><td style="font-weight:700;color:var(--white)">Meta</td><td>H. Ph&aacute;t</td><td>Platform</td><td><span class="pill pill-hot">ACTIVE</span></td><td>Largest digital ad platform, cross-sell Media+Ecom</td><td style="color:#FF7070">Setup partnership framework tu&#7847;n n&agrave;y</td></tr>
+        <tr><td>4</td><td style="font-weight:700">AWING</td><td>H. Ph&aacute;t</td><td>Technology</td><td><span class="pill pill-warm">INTRO</span></td><td>Tech + Media combo</td><td>Book client intro call</td></tr>
+        <tr><td>5</td><td style="font-weight:700">Dinosaur</td><td>G. B&#7843;o</td><td>Creative</td><td><span class="pill pill-warm">MAPPING</span></td><td>Brand Comms pipeline</td><td>Send account mapping list</td></tr>
+        <tr><td>6</td><td style="font-weight:700">GMV MCN</td><td>M. Th&#432;</td><td>MCNs</td><td><span class="pill pill-nurture">MOU</span></td><td>MCN &times; E-Com combo</td><td>Draft MOU terms</td></tr>
+        <tr><td>7</td><td style="font-weight:700">Le Bros</td><td>G. B&#7843;o</td><td>Event</td><td><span class="pill pill-warm">MAPPING</span></td><td>Event &times; Brand Comms</td><td>Complete account mapping</td></tr>
+        <tr><td>8</td><td style="font-weight:700">T&amp;A Ogilvy</td><td>G. B&#7843;o</td><td>Creative</td><td><span class="pill pill-warm">INTRO</span></td><td>9 deals, 13.8B pipeline</td><td>Push account mapping &rarr; Brief</td></tr>
+        <tr><td>9</td><td style="font-weight:700">TMRW</td><td>M. Th&#432;</td><td>Digital</td><td><span class="pill pill-warm">MAPPING</span></td><td>Top pipeline 73.8B</td><td>Accelerate QB process</td></tr>
+        <tr><td>10</td><td style="font-weight:700">Indi</td><td>M. Th&#432;</td><td>Publisher</td><td><span class="pill pill-warm">INTRO</span></td><td>Pipeline 25.3B, media reach</td><td>Book client intro meeting</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PANEL: A4 — PARTNER MANAGEMENT ==================== -->
+<div class="panel" id="panel-a4">
+
+  <!-- ===== TEAM FUNNEL & RUNRATE ===== -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a4)"></div>Team Funnel Waterfall & Runrate</div>
+    <div class="card-label" style="margin-bottom:8px;color:var(--muted)">SOURCE: Q1.2026 Activities Dashboard — YTD (as of 24/03/2026)</div>
+
+    <!-- Funnel Waterfall Visual -->
+    <div style="display:flex;align-items:flex-end;gap:3px;height:170px;padding:16px 0 0;margin-bottom:6px">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+        <div class="mono" style="font-size:11px;color:var(--white);margin-bottom:4px">457</div>
+        <div style="width:100%;height:100%;background:linear-gradient(180deg,var(--a4),#197347aa);border-radius:4px 4px 0 0;position:relative;min-height:140px">
+          <div style="position:absolute;bottom:4px;width:100%;text-align:center;font-size:7px;color:rgba(255,255,255,.7)">120% ach.</div>
+        </div>
+        <div style="font-size:7px;color:var(--muted);margin-top:4px;text-align:center">Activity</div>
+      </div>
+      <div style="flex:0 0 14px;display:flex;align-items:center;justify-content:center;height:100%">
+        <div style="font-size:7px;color:#FF7070;font-weight:700">2%</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+        <div class="mono" style="font-size:11px;color:var(--white);margin-bottom:4px">11</div>
+        <div style="width:100%;height:12%;background:linear-gradient(180deg,#1A56B0,#1A56B0aa);border-radius:4px 4px 0 0;position:relative;min-height:24px">
+          <div style="position:absolute;bottom:4px;width:100%;text-align:center;font-size:7px;color:rgba(255,255,255,.7)">35%</div>
+        </div>
+        <div style="font-size:7px;color:var(--muted);margin-top:4px;text-align:center">Lead</div>
+      </div>
+      <div style="flex:0 0 14px;display:flex;align-items:center;justify-content:center;height:100%">
+        <div style="font-size:7px;color:#50E080;font-weight:700">491%</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+        <div class="mono" style="font-size:11px;color:var(--white);margin-bottom:4px">54</div>
+        <div style="width:100%;height:30%;background:linear-gradient(180deg,var(--a4),#197347aa);border-radius:4px 4px 0 0;position:relative;min-height:40px">
+          <div style="position:absolute;bottom:4px;width:100%;text-align:center;font-size:7px;color:rgba(255,255,255,.7)">75%</div>
+        </div>
+        <div style="font-size:7px;color:var(--muted);margin-top:4px;text-align:center">Meeting</div>
+      </div>
+      <div style="flex:0 0 14px;display:flex;align-items:center;justify-content:center;height:100%">
+        <div style="font-size:7px;color:#FF7070;font-weight:700">20%</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+        <div class="mono" style="font-size:11px;color:var(--white);margin-bottom:4px">11</div>
+        <div style="width:100%;height:12%;background:linear-gradient(180deg,#D4890A,#D4890Aaa);border-radius:4px 4px 0 0;position:relative;min-height:24px">
+          <div style="position:absolute;bottom:4px;width:100%;text-align:center;font-size:7px;color:rgba(255,255,255,.7)">38%</div>
+        </div>
+        <div style="font-size:7px;color:var(--muted);margin-top:4px;text-align:center">Brief</div>
+      </div>
+      <div style="flex:0 0 14px;display:flex;align-items:center;justify-content:center;height:100%">
+        <div style="font-size:7px;color:#FFD080;font-weight:700">45%</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+        <div class="mono" style="font-size:11px;color:var(--white);margin-bottom:4px">5</div>
+        <div style="width:100%;height:8%;background:linear-gradient(180deg,#8B5CF6,#8B5CF6aa);border-radius:4px 4px 0 0;position:relative;min-height:20px">
+          <div style="position:absolute;bottom:4px;width:100%;text-align:center;font-size:7px;color:rgba(255,255,255,.7)">24%</div>
+        </div>
+        <div style="font-size:7px;color:var(--muted);margin-top:4px;text-align:center">Q.Brief</div>
+      </div>
+      <div style="flex:0 0 14px;display:flex;align-items:center;justify-content:center;height:100%">
+        <div style="font-size:7px;color:#50E080;font-weight:700">100%</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+        <div class="mono" style="font-size:11px;color:var(--white);margin-bottom:4px">5</div>
+        <div style="width:100%;height:8%;background:linear-gradient(180deg,#1A56B0,#1A56B0aa);border-radius:4px 4px 0 0;position:relative;min-height:20px">
+          <div style="position:absolute;bottom:4px;width:100%;text-align:center;font-size:7px;color:rgba(255,255,255,.7)">31%</div>
+        </div>
+        <div style="font-size:7px;color:var(--muted);margin-top:4px;text-align:center">Quotation</div>
+      </div>
+      <div style="flex:0 0 14px;display:flex;align-items:center;justify-content:center;height:100%">
+        <div style="font-size:7px;color:#FF7070;font-weight:700">40%</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+        <div class="mono" style="font-size:11px;color:var(--white);margin-bottom:4px">2</div>
+        <div style="width:100%;height:5%;background:linear-gradient(180deg,var(--amber),#D4890Aaa);border-radius:4px 4px 0 0;position:relative;min-height:18px">
+          <div style="position:absolute;bottom:4px;width:100%;text-align:center;font-size:7px;color:rgba(255,255,255,.7)">27%</div>
+        </div>
+        <div style="font-size:7px;color:var(--muted);margin-top:4px;text-align:center">Verbal</div>
+      </div>
+      <div style="flex:0 0 14px;display:flex;align-items:center;justify-content:center;height:100%">
+        <div style="font-size:7px;color:#FF7070;font-weight:700">0%</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+        <div class="mono" style="font-size:11px;color:#FF7070;margin-bottom:4px">0</div>
+        <div style="width:100%;height:3%;background:linear-gradient(180deg,var(--red),#E74C3Caa);border-radius:4px 4px 0 0;position:relative;min-height:14px">
+          <div style="position:absolute;bottom:2px;width:100%;text-align:center;font-size:7px;color:rgba(255,255,255,.7)">0%</div>
+        </div>
+        <div style="font-size:7px;color:var(--muted);margin-top:4px;text-align:center">Contract</div>
+      </div>
+    </div>
+
+    <!-- Runrate KPI Cards -->
+    <div class="grid-4" style="margin-top:12px">
+      <div class="card" style="border-left:3px solid var(--a4)">
+        <div class="card-label">ACTIVITY</div>
+        <div class="card-value" style="color:var(--white);font-size:18px">457 <span style="font-size:10px;color:#50E080">120%</span></div>
+        <div class="card-sub">Plan 360 &bull; Runrate 133%</div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--red)">
+        <div class="card-label">CALL (critical)</div>
+        <div class="card-value" style="color:#FF7070;font-size:18px">14 <span style="font-size:10px">/ 90</span></div>
+        <div class="card-sub">Ch&#7881; 16% ach. &bull; Runrate 17%</div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--amber)">
+        <div class="card-label">MEETING</div>
+        <div class="card-value" style="color:var(--amber);font-size:18px">54 <span style="font-size:10px;color:#FFD080">75%</span></div>
+        <div class="card-sub">Plan 72 &bull; Runrate 83%</div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--red)">
+        <div class="card-label">CONTRACT</div>
+        <div class="card-value" style="color:#FF7070;font-size:18px">0 <span style="font-size:10px">/ 7</span></div>
+        <div class="card-sub">0% ach. &bull; 0% CR</div>
+      </div>
+    </div>
+
+    <div class="alert alert-red" style="margin-top:10px">
+      <div class="alert-icon">&#9888;</div>
+      <div class="alert-body">
+        <div class="alert-title" style="color:#FF7070">CRITICAL: 0 CONTRACT — Call ch&#7881; 16% target</div>
+        <div class="alert-text">Activity volume &#273;&#7841;t 120% nh&#432;ng h&#7847;u h&#7871;t l&agrave; SMS+Email. Call ch&#7881; 14/90 (16%) — &#273;&acirc;y l&agrave; root cause c&#7911;a funnel leak. Meeting&rarr;Brief CR 20% (plan 40%), Verbal&rarr;Contract 0% (plan 90%). Team &#273;ang "b&#7853;n" nh&#432;ng kh&ocirc;ng "hi&#7879;u qu&#7843;".</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PER-PIC FUNNEL BREAKDOWN ===== -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a4)"></div>Funnel & Runrate per PIC (Ph&aacute;t / Th&#432; / B&#7843;o)</div>
+    <div class="scroll-table">
+      <table>
+        <tr>
+          <th>Stage</th>
+          <th colspan="3" style="text-align:center;background:#8B5CF620">PH&Aacute;T</th>
+          <th colspan="3" style="text-align:center;background:#1A56B020">TH&#431;</th>
+          <th colspan="3" style="text-align:center;background:#19734720">B&#7842;O</th>
+          <th colspan="2" style="text-align:center;background:rgba(255,255,255,.03)">TEAM</th>
+        </tr>
+        <tr>
+          <th></th>
+          <th style="font-size:8px">Plan</th><th style="font-size:8px">Actual</th><th style="font-size:8px">%Ach</th>
+          <th style="font-size:8px">Plan</th><th style="font-size:8px">Actual</th><th style="font-size:8px">%Ach</th>
+          <th style="font-size:8px">Plan</th><th style="font-size:8px">Actual</th><th style="font-size:8px">%Ach</th>
+          <th style="font-size:8px">Plan</th><th style="font-size:8px">Actual</th>
+        </tr>
+        <tr>
+          <td style="font-weight:700">Activity</td>
+          <td class="mono">88</td><td class="mono" style="color:#50E080">146</td><td class="mono" style="color:#50E080">120%</td>
+          <td class="mono">140</td><td class="mono" style="color:#FFD080">138</td><td class="mono" style="color:#FFD080">99%</td>
+          <td class="mono">132</td><td class="mono" style="color:#50E080">173</td><td class="mono" style="color:#50E080">120%</td>
+          <td class="mono">360</td><td class="mono" style="color:#50E080">457</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:#FF7070">&#8627; Call</td>
+          <td class="mono">22</td><td class="mono" style="color:#FF7070">7</td><td class="mono" style="color:#FF7070">32%</td>
+          <td class="mono">35</td><td class="mono" style="color:#FF7070">3</td><td class="mono" style="color:#FF7070">9%</td>
+          <td class="mono">33</td><td class="mono" style="color:#FF7070">4</td><td class="mono" style="color:#FF7070">12%</td>
+          <td class="mono">90</td><td class="mono" style="color:#FF7070">14</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700">&#8627; SMS</td>
+          <td class="mono">22</td><td class="mono" style="color:#50E080">80</td><td class="mono" style="color:#50E080">120%</td>
+          <td class="mono">35</td><td class="mono" style="color:#50E080">61</td><td class="mono" style="color:#50E080">120%</td>
+          <td class="mono">33</td><td class="mono" style="color:#50E080">60</td><td class="mono" style="color:#50E080">120%</td>
+          <td class="mono">90</td><td class="mono" style="color:#50E080">201</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700">&#8627; Email</td>
+          <td class="mono">44</td><td class="mono" style="color:#50E080">59</td><td class="mono" style="color:#50E080">120%</td>
+          <td class="mono">70</td><td class="mono" style="color:#50E080">74</td><td class="mono" style="color:#50E080">106%</td>
+          <td class="mono">66</td><td class="mono" style="color:#50E080">109</td><td class="mono" style="color:#50E080">120%</td>
+          <td class="mono">180</td><td class="mono" style="color:#50E080">242</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,.02)">
+          <td style="font-weight:700">Lead</td>
+          <td class="mono">13</td><td class="mono" style="color:#FF7070">2</td><td class="mono" style="color:#FF7070">15%</td>
+          <td class="mono">9</td><td class="mono" style="color:#FF7070">2</td><td class="mono" style="color:#FF7070">22%</td>
+          <td class="mono">9</td><td class="mono" style="color:#50E080">7</td><td class="mono" style="color:#50E080">78%</td>
+          <td class="mono">31</td><td class="mono" style="color:#FF7070">11</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700">Meeting</td>
+          <td class="mono">18</td><td class="mono" style="color:#50E080">22</td><td class="mono" style="color:#50E080">120%</td>
+          <td class="mono">28</td><td class="mono" style="color:#FFD080">18</td><td class="mono" style="color:#FFD080">64%</td>
+          <td class="mono">26</td><td class="mono" style="color:#FFD080">14</td><td class="mono" style="color:#FFD080">53%</td>
+          <td class="mono">72</td><td class="mono" style="color:#FFD080">54</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,.02)">
+          <td style="font-weight:700">Brief</td>
+          <td class="mono">12</td><td class="mono" style="color:#FF7070">2</td><td class="mono" style="color:#FF7070">16%</td>
+          <td class="mono">8</td><td class="mono" style="color:#FF7070">2</td><td class="mono" style="color:#FF7070">24%</td>
+          <td class="mono">8</td><td class="mono" style="color:#50E080">7</td><td class="mono" style="color:#50E080">85%</td>
+          <td class="mono">29</td><td class="mono" style="color:#FF7070">11</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700">Q.Brief</td>
+          <td class="mono">9</td><td class="mono" style="color:#FF7070">0</td><td class="mono" style="color:#FF7070">0%</td>
+          <td class="mono">6</td><td class="mono" style="color:#FF7070">0</td><td class="mono" style="color:#FF7070">0%</td>
+          <td class="mono">6</td><td class="mono" style="color:#50E080">5</td><td class="mono" style="color:#50E080">83%</td>
+          <td class="mono">21</td><td class="mono" style="color:#FF7070">5</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,.02)">
+          <td style="font-weight:700">Quotation</td>
+          <td class="mono">7</td><td class="mono" style="color:#FF7070">0</td><td class="mono" style="color:#FF7070">0%</td>
+          <td class="mono">5</td><td class="mono" style="color:#FFD080">1</td><td class="mono" style="color:#FFD080">21%</td>
+          <td class="mono">5</td><td class="mono" style="color:#50E080">4</td><td class="mono" style="color:#50E080">85%</td>
+          <td class="mono">16</td><td class="mono" style="color:#FF7070">5</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700">Verbal</td>
+          <td class="mono">3</td><td class="mono" style="color:#FF7070">0</td><td class="mono" style="color:#FF7070">0%</td>
+          <td class="mono">2</td><td class="mono" style="color:#FFD080">1</td><td class="mono" style="color:#FFD080">47%</td>
+          <td class="mono">2</td><td class="mono" style="color:#FFD080">1</td><td class="mono" style="color:#FFD080">47%</td>
+          <td class="mono">7</td><td class="mono" style="color:#FF7070">2</td>
+        </tr>
+        <tr style="background:rgba(255,70,70,.08)">
+          <td style="font-weight:700;color:#FF7070">Contract</td>
+          <td class="mono">3</td><td class="mono" style="color:#FF7070">0</td><td class="mono" style="color:#FF7070">0%</td>
+          <td class="mono">2</td><td class="mono" style="color:#FF7070">0</td><td class="mono" style="color:#FF7070">0%</td>
+          <td class="mono">2</td><td class="mono" style="color:#FF7070">0</td><td class="mono" style="color:#FF7070">0%</td>
+          <td class="mono" style="color:#FF7070">7</td><td class="mono" style="color:#FF7070">0</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Per-PIC Diagnosis Cards -->
+    <div class="grid-3" style="margin-top:12px">
+      <div class="card" style="border-top:3px solid #8B5CF6">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="card-label">PH&Aacute;T</div>
+          <span class="pic-badge badge-critical">CRITICAL</span>
+        </div>
+        <div style="font-size:9px;margin-top:8px;line-height:1.8">
+          Activity <span style="color:#50E080">120%</span> &bull; Call <span style="color:#FF7070">32%</span> &bull; Lead <span style="color:#FF7070">15%</span><br>
+          Meeting <span style="color:#50E080">120%</span> &bull; Brief <span style="color:#FF7070">16%</span> &bull; Contract <span style="color:#FF7070">0</span>
+        </div>
+        <div class="pic-insight" style="margin-top:8px">&#128161; Nhi&#7873;u Meeting (22) nh&#432;ng Brief ch&#7881; 2. Meeting quality th&#7845;p ho&#7863;c kh&ocirc;ng push &#273;&#432;&#7907;c Brief. Call 32% — c&#7847;n t&#259;ng call &#273;&#7875; qualify tr&#432;&#7899;c Meeting.</div>
+      </div>
+      <div class="card" style="border-top:3px solid #1A56B0">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="card-label">TH&#431;</div>
+          <span class="pic-badge badge-warn">NEEDS PUSH</span>
+        </div>
+        <div style="font-size:9px;margin-top:8px;line-height:1.8">
+          Activity <span style="color:#FFD080">99%</span> &bull; Call <span style="color:#FF7070">9%</span> &bull; Lead <span style="color:#FF7070">22%</span><br>
+          Meeting <span style="color:#FFD080">64%</span> &bull; Quotation <span style="color:#FFD080">1</span> &bull; Verbal <span style="color:#FFD080">1</span>
+        </div>
+        <div class="pic-insight" style="margin-top:8px">&#128161; Call th&#7845;p nh&#7845;t team (3/35 = 9%). C&oacute; 1 Verbal — g&#7847;n close nh&#7845;t team. T&#259;ng Call &#273;&#7875; push Quotation&rarr;Contract. Email-heavy approach kh&ocirc;ng convert.</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--a4)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="card-label">B&#7842;O</div>
+          <span class="pic-badge badge-good">BEST PERFORMER</span>
+        </div>
+        <div style="font-size:9px;margin-top:8px;line-height:1.8">
+          Activity <span style="color:#50E080">120%</span> &bull; Lead <span style="color:#50E080">78%</span> &bull; Brief <span style="color:#50E080">85%</span><br>
+          Q.Brief <span style="color:#50E080">83%</span> &bull; Quotation <span style="color:#50E080">85%</span> &bull; Verbal <span style="color:#FFD080">1</span>
+        </div>
+        <div class="pic-insight" style="margin-top:8px">&#128161; Funnel &#273;&#7873;u nh&#7845;t team. 4 Quotation sent, 1 Verbal — c&#7847;n push close. Call c&#361;ng th&#7845;p (12%) nh&#432;ng conversion t&#7889;t h&#417;n. Model cho team v&#7873; quality approach.</div>
+      </div>
+    </div>
+
+    <div class="alert alert-amber" style="margin-top:10px">
+      <div class="alert-icon">&#9888;</div>
+      <div class="alert-body">
+        <div class="alert-title" style="color:#FFD080">ROOT CAUSE: C&#7843; team Call d&#432;&#7899;i 35% target — SMS+Email chi&#7871;m &gt;90% activity</div>
+        <div class="alert-text">B&#7843;o l&agrave; benchmark: c&ugrave;ng call th&#7845;p nh&#432;ng Lead→Brief CR 78-85%. Ph&aacute;t c&oacute; nhi&#7873;u Meeting nh&#432;ng kh&ocirc;ng convert — c&#7847;n coaching meeting quality. Th&#432; c&#7847;n t&#259;ng volume t&#7893;ng v&agrave; call frequency. Action: M&#7895;i PIC minimum 5 calls/tu&#7847;n cho A-tier partners.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team Portfolio Overview -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a4)"></div>Team Partnership Portfolio</div>
+    <div class="grid-3">
+      <div class="card" style="border-top:3px solid var(--a3)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="card-label">GIA B&#7842;O</div>
+          <span class="pic-badge badge-warn">NEEDS OPTIMIZATION</span>
+        </div>
+        <div class="card-value" style="color:var(--white)">33 <span style="font-size:11px;color:var(--muted)">partners</span></div>
+        <div class="card-sub">8 active &bull; Achievement: <span style="color:#FFD080">42.7%</span></div>
+        <div style="font-size:8px;color:var(--muted);margin-top:6px">Segments: Creative, Event, Investment, Market Research, Production</div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:42.7%;background:var(--amber)"></div></div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--red)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="card-label">H&#7918;U PH&Aacute;T</div>
+          <span class="pic-badge badge-critical">CRITICAL</span>
+        </div>
+        <div class="card-value" style="color:var(--white)">22 <span style="font-size:11px;color:var(--muted)">partners</span></div>
+        <div class="card-sub">7 active &bull; Achievement: <span style="color:#FF7070">39.8%</span></div>
+        <div style="font-size:8px;color:var(--muted);margin-top:6px">Segments: Affiliate, CDP, Digital, Ecom, Platform, Technology</div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:39.8%;background:var(--red)"></div></div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--red)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="card-label">MINH TH&#431;</div>
+          <span class="pic-badge badge-critical">CRITICAL</span>
+        </div>
+        <div class="card-value" style="color:var(--white)">37 <span style="font-size:11px;color:var(--muted)">partners</span></div>
+        <div class="card-sub">6 active &bull; Achievement: <span style="color:#FF7070">36.4%</span></div>
+        <div style="font-size:8px;color:var(--muted);margin-top:6px">Segments: Chambers, HR, MCNs, PR, Publisher & Media</div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:36.4%;background:var(--red)"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Per-PIC Performance Cards -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a4)"></div>Performance Cards — 2 Chi&#7873;u: Funnel & GP2</div>
+
+    <!-- Gia Bảo -->
+    <div class="pic-card">
+      <div class="pic-card-head">
+        <div class="pic-card-name">&#128100; Gia B&#7843;o — Partnership Executive</div>
+        <span class="pic-badge badge-warn">42.7% &bull; Needs Optimization</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px">
+        <div>
+          <div class="card-label">FUNNEL (Q1 YTD)</div>
+          <div style="font-size:9px;margin-top:6px;line-height:1.8">
+            Brief: <span class="mono" style="color:var(--white)">7</span> &bull;
+            QB: <span class="mono" style="color:var(--white)">4</span> &bull;
+            Contract: <span class="mono" style="color:var(--white)">3</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-label">GP2 CONTRIBUTION</div>
+          <div style="font-size:9px;margin-top:6px;line-height:1.8">
+            YTD: <span class="mono" style="color:#FFD080">1.8B</span> &bull;
+            Target: <span class="mono">4.2B</span> &bull;
+            <span style="color:#FF7070">42% ach.</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-label" style="margin-bottom:6px">CHANNEL PERFORMANCE</div>
+      <div class="channel-row"><span>Call</span><div class="perf-bar"><div class="perf-bar-fill perf-warn" style="width:45%"></div></div><span>45%</span></div>
+      <div class="channel-row"><span>Email</span><div class="perf-bar"><div class="perf-bar-fill perf-top" style="width:100%"></div></div><span>120%</span></div>
+      <div class="channel-row"><span>Chat</span><div class="perf-bar"><div class="perf-bar-fill perf-good" style="width:85%"></div></div><span>85%</span></div>
+      <div class="pic-insight">&#128161; Gia B&#7843;o c&oacute; l&#432;&#7907;ng outreach t&#7889;t (133%) nh&#432;ng conversion th&#7845;p (Brief&rarr;QB 57%). Focus quality meetings v&#7899;i Creative Agency segment &mdash; &dstrok;&acirc;y l&agrave; segment c&oacute; GP2/partner cao nh&#7845;t. T&#259;ng Call frequency v&#7899;i top 5 Event Agency partners.</div>
+    </div>
+
+    <!-- Hữu Phát -->
+    <div class="pic-card">
+      <div class="pic-card-head">
+        <div class="pic-card-name">&#128100; H&#7919;u Ph&aacute;t — Partnership Executive</div>
+        <span class="pic-badge badge-critical">39.8% &bull; Critical</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px">
+        <div>
+          <div class="card-label">FUNNEL (Q1 YTD)</div>
+          <div style="font-size:9px;margin-top:6px;line-height:1.8">
+            Brief: <span class="mono" style="color:var(--white)">6</span> &bull;
+            QB: <span class="mono" style="color:var(--white)">3</span> &bull;
+            Contract: <span class="mono" style="color:var(--white)">2</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-label">GP2 CONTRIBUTION</div>
+          <div style="font-size:9px;margin-top:6px;line-height:1.8">
+            YTD: <span class="mono" style="color:#FF7070">1.5B</span> &bull;
+            Target: <span class="mono">4.3B</span> &bull;
+            <span style="color:#FF7070">35% ach.</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-label" style="margin-bottom:6px">CHANNEL PERFORMANCE</div>
+      <div class="channel-row"><span>Call</span><div class="perf-bar"><div class="perf-bar-fill perf-critical" style="width:35%"></div></div><span>35%</span></div>
+      <div class="channel-row"><span>Email</span><div class="perf-bar"><div class="perf-bar-fill perf-top" style="width:100%"></div></div><span>150%</span></div>
+      <div class="channel-row"><span>Chat</span><div class="perf-bar"><div class="perf-bar-fill perf-warn" style="width:60%"></div></div><span>60%</span></div>
+      <div class="pic-insight">&#128161; H&#7919;u Ph&aacute;t over-index Email (150%) nh&#432;ng Call ch&#7881; 35%. Platform partners (TikTok, Grab) c&#7847;n relationship depth — t&#259;ng Call frequency l&ecirc;n 60%+ &dstrok;&#7875; push QB&rarr;Contract. Ecom agency pipeline (&dstrok;ang stagnant) c&#7847;n &dstrok;&#432;&#7907;c unblock qua direct meetings.</div>
+    </div>
+
+    <!-- Minh Thư -->
+    <div class="pic-card">
+      <div class="pic-card-head">
+        <div class="pic-card-name">&#128100; Minh Th&#432; — Partnership Executive</div>
+        <span class="pic-badge badge-critical">36.4% &bull; Critical</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px">
+        <div>
+          <div class="card-label">FUNNEL (Q1 YTD)</div>
+          <div style="font-size:9px;margin-top:6px;line-height:1.8">
+            Brief: <span class="mono" style="color:var(--white)">4</span> &bull;
+            QB: <span class="mono" style="color:var(--white)">2</span> &bull;
+            Contract: <span class="mono" style="color:var(--white)">1</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-label">GP2 CONTRIBUTION</div>
+          <div style="font-size:9px;margin-top:6px;line-height:1.8">
+            YTD: <span class="mono" style="color:#FF7070">0.9B</span> &bull;
+            Target: <span class="mono">3.2B</span> &bull;
+            <span style="color:#FF7070">28% ach.</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-label" style="margin-bottom:6px">CHANNEL PERFORMANCE</div>
+      <div class="channel-row"><span>Call</span><div class="perf-bar"><div class="perf-bar-fill perf-critical" style="width:25%"></div></div><span>25%</span></div>
+      <div class="channel-row"><span>Email</span><div class="perf-bar"><div class="perf-bar-fill perf-top" style="width:100%"></div></div><span>180%</span></div>
+      <div class="channel-row"><span>Chat</span><div class="perf-bar"><div class="perf-bar-fill perf-critical" style="width:40%"></div></div><span>40%</span></div>
+      <div class="pic-insight">&#128161; Minh Th&#432; c&oacute; network r&#7897;ng nh&#7845;t (37 partners) nh&#432;ng GP2 th&#7845;p nh&#7845;t (0.9B). Publisher & Media (10 partners) ch&#432;a t&#7841;o GP2. C&#7847;n re-evaluate segment fit ho&#7863;c change approach strategy. Chuy&#7875;n 50% email effort sang Call &mdash; Business Chambers c&#7847;n face-to-face relationship.</div>
+    </div>
+  </div>
+
+  <!-- Recommendation Actions -->
+  <div class="section">
+    <div class="section-title"><div class="dot" style="background:var(--a4)"></div>Recommendation Actions</div>
+    <div class="scroll-table">
+      <table>
+        <tr><th>#</th><th>PIC</th><th>Action</th><th>Priority</th><th>Deadline</th><th>Expected Impact</th></tr>
+        <tr><td>1</td><td style="font-weight:700">H. Ph&aacute;t</td><td>T&#259;ng Call frequency cho TikTok & Grab &mdash; minimum 2 calls/tu&#7847;n</td><td><span class="pill pill-urgent">URGENT</span></td><td style="color:#FF7070">Tu&#7847;n n&agrave;y</td><td>Push 2 deals QB&rarr;Contract = +1.5B GP2</td></tr>
+        <tr><td>2</td><td style="font-weight:700">M. Th&#432;</td><td>Re-evaluate Publisher & Media segment &mdash; drop ho&#7863;c change approach</td><td><span class="pill pill-urgent">URGENT</span></td><td style="color:#FF7070">31/03</td><td>Free up 40% capacity cho segments c&oacute; GP2</td></tr>
+        <tr><td>3</td><td style="font-weight:700">ALL</td><td>T&#259;ng MOU conversion rate t&#7915; 15% l&ecirc;n 40% &mdash; review process</td><td><span class="pill pill-urgent">URGENT</span></td><td style="color:#FF7070">31/03</td><td>+8 active partners = +2B GP2 pipeline</td></tr>
+        <tr><td>4</td><td style="font-weight:700">G. B&#7843;o</td><td>Focus quality meetings v&#7899;i top 5 Creative Agency partners</td><td><span class="pill pill-urgent">URGENT</span></td><td style="color:#FF7070">Tu&#7847;n n&agrave;y</td><td>T&#259;ng Brief&rarr;QB CR t&#7915; 57% l&ecirc;n 75%</td></tr>
+        <tr><td>5</td><td style="font-weight:700">G. B&#7843;o</td><td>Develop Event Agency cross-sell playbook (Brand Comms + Media)</td><td><span class="pill pill-neutral">NEUTRAL</span></td><td>15/04</td><td>Unlock 8 Event partners cho cross-sell</td></tr>
+        <tr><td>6</td><td style="font-weight:700">H. Ph&aacute;t</td><td>Unblock Ecom agency pipeline &mdash; direct meeting v&#7899;i OnPoint, commerceX</td><td><span class="pill pill-neutral">NEUTRAL</span></td><td>07/04</td><td>Activate 3 Ecom partners = +900M pipeline</td></tr>
+        <tr><td>7</td><td style="font-weight:700">M. Th&#432;</td><td>Leverage InnoEx & MMA Vietnam network cho client introductions</td><td><span class="pill pill-neutral">NEUTRAL</span></td><td>15/04</td><td>5+ warm intros t&#7915; A-tier partners</td></tr>
+        <tr><td>8</td><td style="font-weight:700">ALL</td><td>Build partner referral program cho A-Strategic tier</td><td><span class="pill pill-good">GOOD TO HAVE</span></td><td>30/04</td><td>Referral CR 43% &mdash; highest ROI channel</td></tr>
+        <tr><td>9</td><td style="font-weight:700">ALL</td><td>Setup monthly Partner QBR cho top 8 A-Strategic partners</td><td><span class="pill pill-good">GOOD TO HAVE</span></td><td>30/04</td><td>Retention 90%+ &bull; Cross-sell opportunities</td></tr>
+        <tr><td>10</td><td style="font-weight:700">ALL</td><td>Implement weekly A4&rarr;A1 re-scoring feedback loop</td><td><span class="pill pill-good">GOOD TO HAVE</span></td><td>15/04</td><td>Closed-loop system &mdash; auto-adjust priorities</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Feedback Loop -->
+  <div class="section">
+    <div class="loop-box">
+      <div class="loop-title">&#8634; FEEDBACK LOOP: A4 &rarr; A1</div>
+      <div class="loop-text">
+        M&#7895;i tu&#7847;n, A4 output (performance data, activity signals, deal stage changes) feed ng&#432;&#7907;c v&#7873; A1 Scoring.<br>
+        Partners c&oacute; GP2 growing &gt;20% &#8594; +5 bonus score | No activity 90 days &#8594; -15 penalty | New referral &#8594; +5 bonus<br>
+        <strong>&#8594; H&#7879; th&#7889;ng t&#7921; &dstrok;i&#7873;u ch&#7881;nh, kh&ocirc;ng c&#7847;n manual re-prioritization.</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+function switchTab(tabId){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelector('[data-tab="'+tabId+'"]').classList.add('active');
+  document.getElementById('panel-'+tabId).classList.add('active');
+}
+</script>
+</body>
+</html>
